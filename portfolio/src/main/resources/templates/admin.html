@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" th:content="${_csrf.token}">
+    <meta name="csrf-header" th:content="${_csrf.headerName}">
+    <title>포트폴리오 편집</title>
+    <link rel="stylesheet" th:href="@{/portfolio.css}">
+    <link rel="stylesheet" th:href="@{/admin.css}">
+    <script defer th:src="@{/admin.js}"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" th:href="@{/}">Portfolio</a>
+        <nav aria-label="관리 메뉴"><a th:href="@{/}">공개 화면</a></nav>
+        <form method="post" th:action="@{/logout}">
+            <button class="button" type="submit">로그아웃</button>
+        </form>
+    </div>
+</header>
+<main class="container editor">
+    <h1>포트폴리오 편집</h1>
+    <p id="status" role="status" aria-live="polite">정보를 불러오는 중입니다.</p>
+    <form id="editor-form" th:data-content-url="@{/admin/content}" hidden>
+        <fieldset>
+            <legend>프로필</legend>
+            <div class="form-grid" id="profile-fields"></div>
+        </fieldset>
+        <div id="sections"></div>
+        <button class="button primary" id="save" type="submit">변경사항 저장</button>
+    </form>
+</main>
+</body>
+</html>
+

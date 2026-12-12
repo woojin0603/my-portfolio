@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: portfolio
+
+portfolio:
+  name: 이름
+  introduction: 반복되는 일을 줄이고, 쓰기 편한 도구를 만듭니다.
+  # 공개할 정보만 입력하세요. 예: photo는 /images/profile.jpg
+  photo: ""
+  email: ""
+  github-username: ""
+  skills-summary: Linux · Python · SQL
+  certificate-summary: 보유 자격증 요약
+  careers: []
+  projects:
+    - title: 업무 기록 대시보드
+      description: 여러 곳에 흩어진 업무 내역을 한 화면에서 확인할 수 있도록 정리했습니다.
+      # 저장소 주소의 소유자/저장소 부분을 입력하세요.
+      repository: ""
+      skills: [Python, SQL]
+    - title: 반복 업무 자동화
+      description: 반복되는 파일 정리와 결과 집계를 자동화했습니다.
+      repository: ""
+      skills: [Linux, Python]
+  certificates:
+    - name: 자격증명 예시
+      issuer: 발급 기관
+      acquired: "2025.06"
+  education:
+    - program: 전공 · 학위
+      school: ""
+      period: 재학 기간
+
