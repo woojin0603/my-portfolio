@@ -2,6 +2,10 @@ spring:
   application:
     name: portfolio
 
+# 공개 배포 전 반드시 충분히 긴 비밀번호로 변경하세요.
+portfolio-edit:
+  password: ${PORTFOLIO_EDIT_PASSWORD:change-this-password}
+
 portfolio:
   name: 이름
   introduction: 사용자의 문제를 이해하고, 더 나은 경험으로 연결하는 개발자입니다.

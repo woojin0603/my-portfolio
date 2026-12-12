@@ -24,16 +24,14 @@ class PortfolioStore {
     }
 
     Portfolio read() throws IOException {
-        byte[] content;
         try {
-            content = Files.readAllBytes(contentFile);
+            return json.readValue(Files.readAllBytes(contentFile), Portfolio.class);
         } catch (NoSuchFileException missingContent) {
             return initialContent;
         }
-        return json.readValue(content, Portfolio.class);
     }
 
-    void save(Portfolio portfolio) throws IOException {
+    synchronized void save(Portfolio portfolio) throws IOException {
         Path directory = contentFile.getParent();
         Files.createDirectories(directory);
         Path temporary = Files.createTempFile(directory, "portfolio-", ".tmp");
@@ -45,4 +43,3 @@ class PortfolioStore {
         }
     }
 }
-

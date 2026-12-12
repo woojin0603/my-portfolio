@@ -4,6 +4,7 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
  <title th:text="|${portfolio.name()} · Portfolio|">Portfolio</title>
  <link rel="stylesheet" th:href="@{/portfolio.css}">
+ <script defer th:src="@{/portfolio-edit.js}"></script>
 </head>
 <body>
 <div class="portfolio-shell">
@@ -37,6 +38,7 @@
   <div class="sidebar-actions">
    <a class="button primary" th:href="@{/portfolio.pdf}">PDF로 보기 <span aria-hidden="true">↓</span></a>
    <a class="text-link" th:if="${!#strings.isEmpty(portfolio.email())}" th:href="|mailto:${portfolio.email()}|">Email</a>
+   <button class="button edit-button" type="button" id="open-editor">수정하기</button>
   </div>
  </aside>
  <main class="portfolio-main">
@@ -79,5 +81,35 @@
   <p class="empty-projects" th:if="${portfolio.projects().isEmpty()}">프로젝트를 준비하고 있습니다.</p>
  </main>
 </div>
+
+<dialog class="editor-dialog" id="editor-dialog">
+ <div class="editor-dialog-inner">
+  <div class="editor-header">
+   <div><p class="eyebrow">Portfolio editor</p><h2>포트폴리오 수정</h2></div>
+   <button class="dialog-close" type="button" id="close-editor" aria-label="닫기">×</button>
+  </div>
+
+  <form id="password-form" class="password-form">
+   <label>편집 비밀번호<input type="password" name="password" autocomplete="current-password" required></label>
+   <button class="button primary" type="submit">확인</button>
+  </form>
+
+  <form id="portfolio-form" class="portfolio-form" hidden>
+   <fieldset>
+    <legend>프로필</legend>
+    <div class="editor-grid" id="profile-editor"></div>
+   </fieldset>
+   <fieldset>
+    <div class="fieldset-heading"><legend>프로젝트</legend><button class="button" type="button" data-add="projects">프로젝트 추가</button></div>
+    <div id="projects-editor"></div>
+   </fieldset>
+   <fieldset>
+    <div class="fieldset-heading"><legend>자격증</legend><button class="button" type="button" data-add="certificates">자격증 추가</button></div>
+    <div id="certificates-editor"></div>
+   </fieldset>
+   <div class="editor-footer"><p id="editor-status" role="status"></p><button class="button primary" type="submit">변경사항 저장</button></div>
+  </form>
+ </div>
+</dialog>
 </body>
 </html>
