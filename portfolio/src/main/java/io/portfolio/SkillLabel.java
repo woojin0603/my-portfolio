@@ -25,6 +25,8 @@ public record SkillLabel(String name, String iconFile) {
             case "spring", "spring boot", "springboot", "spring framework" -> "spring.svg";
             case "postgresql", "postgres" -> "postgresql.svg";
             case "mysql" -> "mysql.svg";
+            case "mongodb", "mongo db", "mongo" -> "database.svg";
+            case "oracle", "oracle database", "oracle db" -> "database.svg";
             case "sql", "database", "데이터베이스" -> "database.svg";
             case "git" -> "git.svg";
             case "github" -> "github.svg";

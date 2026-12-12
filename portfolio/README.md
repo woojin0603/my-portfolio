@@ -33,7 +33,7 @@ http://127.0.0.1:8081/admin 에서 로그인합니다. 프로필과 각 항목�
 `src/main/resources/application.yml`의 `portfolio` 항목에는 첫 실행에 표시되는 예시 데이터가 들어 있습니다.
 
 - `name`, `introduction`에 이름과 소개 문장을 입력합니다.
-- `github-username`에는 GitHub 사용자명, 각 프로젝트의 `repository`에는 `소유자/저장소`를 입력합니다. 등록한 공개 저장소에 링크합니다.
+- `github-username`에는 GitHub 사용자명, 각 프로젝트의 `repository`에는 `소유자/저장소`를 입력합니다. 프로젝트 카드 전체가 해당 저장소로 연결되며, 저장소 첫 화면의 README에서 상세 설명을 확인할 수 있습니다.
 - 프로필 사진을 사용하려면 `src/main/resources/static/images/`에 파일을 넣고 `photo`에 `/images/profile.jpg` 같은 경로를 입력합니다.
 - 공개 가능한 이메일을 `email`에 입력합니다. 사진, 이메일, GitHub 정보는 비워 둘 수 있습니다.
 - 자격증은 이름, 발급 기관, 취득 연월을 사용합니다. 소속이나 학교명도 비워 둘 수 있습니다.
