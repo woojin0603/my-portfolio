@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
+ <title>포트폴리오 수정</title>
+ <link rel="stylesheet" th:href="@{/portfolio.css(version=editor-7)}">
+ <script defer th:src="@{/portfolio-edit.js(version=editor-7)}"></script>
+</head>
+<body>
+<main class="container portfolio-main" id="editor-page" th:attr="data-editor-url=@{/edit},data-home-url=@{/}">
+ <a class="button" th:href="@{/}">포트폴리오로 돌아가기</a>
+ <h1>포트폴리오 수정</h1>
+ <p id="editor-load-status" role="status">편집 항목을 불러오는 중입니다.</p>
+ <noscript><p>편집 항목을 표시하려면 브라우저에서 JavaScript를 활성화해 주세요.</p></noscript>
+  <form id="portfolio-form" class="portfolio-form" hidden>
+   <fieldset>
+    <legend>프로필</legend>
+    <div class="editor-grid" id="profile-editor"></div>
+   </fieldset>
+   <fieldset>
+    <div class="fieldset-heading"><legend>프로젝트</legend><button class="button" type="button" data-add="projects">프로젝트 추가</button></div>
+    <div id="projects-editor"></div>
+   </fieldset>
+   <fieldset>
+    <div class="fieldset-heading"><legend>자격증</legend><button class="button" type="button" data-add="certificates">자격증 추가</button></div>
+    <div id="certificates-editor"></div>
+   </fieldset>
+   <fieldset>
+    <legend>경력</legend>
+    <button class="button" type="button" data-add="careers">경력 추가</button>
+    <div id="careers-editor"></div>
+   </fieldset>
+   <fieldset>
+    <legend>학력</legend>
+    <button class="button" type="button" data-add="education">학력 추가</button>
+    <div id="education-editor"></div>
+   </fieldset>
+   <fieldset>
+    <legend>대외활동</legend>
+    <button class="button" type="button" data-add="activities">대외활동 추가</button>
+    <div id="activities-editor"></div>
+   </fieldset>
+   <div class="editor-footer"><p id="editor-status" role="status"></p><button class="button primary" type="submit">변경사항 저장</button></div>
+  </form>
+ <dialog class="editor-dialog" id="skill-picker">
+  <form class="editor-dialog-inner" method="dialog">
+   <h2>사용 기술 추가</h2>
+   <label>목록에서 선택 <select id="skill-options"></select></label>
+   <label>직접 입력 <input id="custom-skill" maxlength="80"></label>
+   <button class="button" value="cancel">취소</button>
+   <button class="button primary" value="add">추가</button>
+  </form>
+ </dialog>
+</main>
+</body>
+</html>

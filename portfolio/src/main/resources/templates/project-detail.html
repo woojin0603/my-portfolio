@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
+ <title th:text="|${portfolio.name()} · Portfolio|">Portfolio</title>
+ <link rel="stylesheet" th:href="@{/portfolio.css}">
+</head>
+<body>
+<main class="container portfolio-main">
+ <a class="button" th:href="@{/projects}">프로젝트 목록</a>
+ <h1 th:text="${project.title()}"></h1>
+ <p th:text="${project.description()}"></p>
+ <ul class="project-skills"><li th:each="skill : ${project.skills()}" th:text="${skill}"></li></ul>
+ <a th:if="${project.githubUrl() != null}" th:href="${project.githubUrl()}">GitHub 저장소 ↗</a>
+ <section th:if="${project.overviewFile() != null and project.overviewFile().matches('/media/[0-9a-f-]{36}[.](png|jpg|pdf|md|txt)')}">
+  <h2>프로젝트 개요</h2>
+  <iframe title="프로젝트 개요 파일" th:src="@{${project.overviewFile()}}" style="width:100%; min-height:65vh; border:0"></iframe>
+  <a th:href="@{${project.overviewFile()}}">개요 파일 열기</a>
+ </section>
+</main>
+</body>
+</html>

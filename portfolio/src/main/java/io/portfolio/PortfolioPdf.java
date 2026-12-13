@@ -59,7 +59,7 @@ class PortfolioPdf {
                 if (!portfolio.education().isEmpty()) {
                     writer.heading("학력");
                     for (Portfolio.Education item : portfolio.education()) {
-                        writer.entry(item.program(), join(item.school(), item.period()));
+                        writer.entry(item.displayProgram(), join(item.school(), item.period()));
                     }
                 }
             }

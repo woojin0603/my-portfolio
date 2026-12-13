@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: portfolio
+
+portfolio-edit:
+  password: ${PORTFOLIO_EDIT_PASSWORD:}
+
+portfolio:
+  name: 개발자 이름
+  introduction: 한 줄 소개를 작성하세요.
+  photo: ""
+  email: ""
+  github-username: ""
+  skills-summary: Java · Spring Boot · MySQL
+  projects:
+    - title: 프로젝트 예시
+      description: 프로젝트의 목적과 맡은 역할을 작성하세요.
+      repository: ""
+      skills: [Java, MySQL]
+  certificates: []
+  careers: []
+  education: []
+  activities: []

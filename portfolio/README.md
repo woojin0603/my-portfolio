@@ -7,6 +7,10 @@
 
 JDK 17 이상과 Maven이 필요합니다.
 
+처음 실행할 때 `src/main/resources/application.example.yml`을 같은 폴더에
+`application.yml`로 복사하고 실제 포트폴리오 정보를 채우세요.
+`application.yml`은 Git에서 제외되므로 새 체크아웃과 배포 환경마다 설정을 준비해야 합니다.
+
 ```powershell
 mvn spring-boot:run
 ```
@@ -21,11 +25,14 @@ mvn spring-boot:run -Dspring-boot.run.arguments="--server.port=8082"
 
 두 가지 방법으로 수정할 수 있습니다.
 
-1. 화면 왼쪽의 **수정하기**를 누르고 비밀번호를 입력합니다.
+1. 화면 왼쪽의 **수정하기**를 누르고 비밀번호를 입력하면 별도 편집 페이지가 열립니다.
 2. [application.yml](src/main/resources/application.yml)의 `portfolio` 항목을 직접 수정합니다.
 
 화면에서 저장한 내용은 `data/portfolio.json`에 보관되며 `application.yml`보다 우선합니다.
 프로젝트나 자격증을 추가·삭제하면 메인 화면의 개수가 자동으로 갱신됩니다.
+프로필 이미지와 프로젝트 개요 파일은 저장할 때 `data/uploads/`에 업로드됩니다.
+파일당 최대 크기는 10MB이며, 업로드한 파일은 공개 포트폴리오에 표시할 용도로 사용됩니다.
+README는 `.md` 또는 `.txt` 파일로 업로드하면 상세 페이지에서 텍스트로 표시됩니다.
 
 편집 비밀번호는 `application.yml`의 다음 값을 반드시 변경하세요.
 
@@ -46,6 +53,7 @@ portfolio-edit:
 - `certificates`: 자격증
 - `careers`: 경력
 - `education`: 학력
+- `activities`: 대외활동 목록. 각 항목은 `title`, `organization`, `period`, `description`을 사용합니다. 화면에서 저장한 JSON이 있다면 그 파일의 `activities`를 수정합니다.
 
 프로필 사진은 `src/main/resources/static/images/`에 넣고 `photo`에
 `/images/profile.jpg` 형식으로 작성합니다.

@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller
 class PortfolioController {
@@ -22,8 +23,29 @@ class PortfolioController {
 
     @GetMapping("/")
     String home(Model model) throws IOException {
+        model.addAttribute("section", "");
+        model.addAttribute("showProjects", true);
         model.addAttribute("portfolio", store.read());
         return "portfolio";
+    }
+
+    @GetMapping("/{section:projects|certificates|experience|education|activities}")
+    String details(@PathVariable("section") String section, Model model) throws IOException {
+        model.addAttribute("section", section);
+        model.addAttribute("showProjects", "projects".equals(section));
+        model.addAttribute("portfolio", store.read());
+        return "portfolio";
+    }
+
+    @GetMapping("/projects/{number}")
+    String project(@PathVariable("number") int number, Model model) throws IOException {
+        Portfolio portfolio = store.read();
+        if (number < 1 || number > portfolio.projects().size()) {
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND);
+        }
+        model.addAttribute("portfolio", portfolio);
+        model.addAttribute("project", portfolio.projects().get(number - 1));
+        return "project-detail";
     }
 
     @GetMapping(path = "/portfolio.pdf", produces = MediaType.APPLICATION_PDF_VALUE)

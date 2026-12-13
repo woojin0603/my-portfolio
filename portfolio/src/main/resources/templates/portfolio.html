@@ -3,8 +3,9 @@
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
  <title th:text="|${portfolio.name()} · Portfolio|">Portfolio</title>
- <link rel="stylesheet" th:href="@{/portfolio.css}">
- <script defer th:src="@{/portfolio-edit.js}"></script>
+ <link rel="stylesheet" th:href="@{/portfolio.css(version=compact-dashboard-11)}">
+ <script th:if="${section == ''}" defer th:src="@{/portfolio-navigation.js(version=2)}"></script>
+ <script th:if="${section == ''}" defer th:src="@{/portfolio-gallery.js(version=2)}"></script>
 </head>
 <body>
 <div class="portfolio-shell">
@@ -18,37 +19,40 @@
    <span th:unless="${!#strings.isEmpty(portfolio.photo())}" class="silhouette" aria-hidden="true"></span>
   </div>
   <div class="profile-copy">
-   <p class="eyebrow">Developer</p><h1 id="profile-name" th:text="${portfolio.name()}"></h1>
+   <h1 id="profile-name" th:text="${portfolio.name()}"></h1>
    <p class="introduction" th:text="${portfolio.introduction()}"></p>
   </div>
-  <div class="sidebar-skills" th:if="${portfolio.githubUrl() != null}">
-   <p class="sidebar-label">GitHub</p>
-   <a class="github-link" th:href="${portfolio.githubUrl()}">
-    <span>GitHub profile</span><span aria-hidden="true">↗</span>
+  <div class="profile-contact" th:if="${portfolio.githubUrl() != null or !#strings.isEmpty(portfolio.email())}">
+   <div class="contact-email" th:if="${!#strings.isEmpty(portfolio.email())}">
+    <span>Email</span><span th:text="${portfolio.email()}"></span>
+   </div>
+   <a class="github-link" th:if="${portfolio.githubUrl() != null}" th:href="${portfolio.githubUrl()}">
+    <span>GitHub</span><span aria-hidden="true">↗</span>
    </a>
   </div>
   <nav class="sidebar-nav" aria-label="포트폴리오 메뉴">
-   <a href="#overview"><span>01</span>Overview</a>
-   <a href="#projects"><span>02</span>Projects</a>
-   <span class="sidebar-nav-item"><span>03</span>Certificates</span>
-   <span class="sidebar-nav-item"><span>04</span>Experience</span>
-   <span class="sidebar-nav-item"><span>05</span>Education</span>
-   <span class="sidebar-nav-item"><span>06</span>Activities</span>
+   <a th:href="@{/#overview}" data-section="overview" th:aria-current="${section == '' ? 'location' : null}">Overview</a>
+   <a th:href="@{/#projects}" data-section="projects" th:aria-current="${section == 'projects' ? 'page' : null}">Projects</a>
+   <a th:href="@{/#experience}" data-section="experience" th:aria-current="${section == 'experience' ? 'page' : null}">Experience</a>
+   <a th:href="@{/#certificates}" data-section="certificates" th:aria-current="${section == 'certificates' ? 'page' : null}">Certificates</a>
+   <a th:href="@{/#education}" data-section="education" th:aria-current="${section == 'education' ? 'page' : null}">Education</a>
+   <a th:href="@{/#activities}" data-section="activities" th:aria-current="${section == 'activities' ? 'page' : null}">Activities</a>
   </nav>
   <div class="sidebar-actions">
    <a class="button primary" th:href="@{/portfolio.pdf}">PDF로 보기 <span aria-hidden="true">↓</span></a>
-   <a class="text-link" th:if="${!#strings.isEmpty(portfolio.email())}" th:href="|mailto:${portfolio.email()}|">Email</a>
-   <button class="button edit-button" type="button" id="open-editor">수정하기</button>
+   <a class="button edit-button" th:href="@{/edit/login}">수정하기</a>
   </div>
  </aside>
  <main class="portfolio-main">
-  <section class="overview" id="overview" aria-label="포트폴리오 요약">
+  <section id="overview" th:if="${section == ''}" aria-labelledby="overview-heading">
+   <div class="section-heading"><h2 id="overview-heading">Overview</h2></div>
+   <div class="overview">
    <dl class="stats" aria-label="포트폴리오 요약">
     <div><dt>Projects</dt><dd th:text="${portfolio.projects().size()}">0</dd></div>
     <div><dt>Certificates</dt><dd th:text="${portfolio.certificates().size()}">0</dd></div>
    </dl>
    <div class="tech-panel" th:if="${!portfolio.skillLabels().isEmpty()}">
-    <div class="tech-panel-heading"><p class="eyebrow">Tech stack</p><span>사용 기술</span></div>
+    <div class="tech-panel-heading"><h3 class="eyebrow">Skill</h3></div>
     <ul class="tech-panel-list">
      <li th:each="skill : ${portfolio.skillLabels()}">
       <img th:src="@{/skill-icons/{file}(file=${skill.iconFile()})}" alt="" width="24" height="24">
@@ -56,12 +60,17 @@
      </li>
     </ul>
    </div>
+   </div>
   </section>
-  <section class="projects-section" id="projects" th:if="${!portfolio.projects().isEmpty()}" aria-labelledby="projects-heading">
-   <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="projects-heading">Projects</h2></div></div>
-   <div class="project-grid">
+  <section class="projects-section" id="projects" th:if="${showProjects}" aria-labelledby="projects-heading">
+   <div class="section-heading">
+    <h2 id="projects-heading">Projects</h2>
+    <a class="section-detail-link" th:if="${section == ''}" th:href="@{/projects}">전체 보기 <span aria-hidden="true">→</span></a>
+   </div>
+   <p class="empty-projects" th:if="${portfolio.projects().isEmpty()}">등록된 프로젝트가 없습니다.</p>
+   <div class="project-grid" th:classappend="${section == '' ? 'home-gallery' : ''}">
     <div class="project-item" th:each="project, projectStat : ${portfolio.projects()}">
-     <a class="project-link" th:if="${project.githubUrl() != null}" th:href="${project.githubUrl()}" th:aria-label="|${project.title()} 프로젝트 상세 설명 보기|">
+     <a class="project-link" th:href="@{/projects/{number}(number=${projectStat.count})}" th:aria-label="|${project.title()} 프로젝트 상세 설명 보기|">
       <article class="project-card">
        <div class="project-card-top"><span class="project-number" th:text="${#numbers.formatInteger(projectStat.count, 2)}"></span><span class="project-arrow" aria-hidden="true">↗</span></div>
        <h3 th:text="${project.title()}"></h3><p th:text="${project.description()}"></p>
@@ -69,47 +78,71 @@
        <span class="project-detail">프로젝트 자세히 보기</span>
       </article>
      </a>
-     <article class="project-card" th:unless="${project.githubUrl() != null}">
-      <div class="project-card-top"><span class="project-number" th:text="${#numbers.formatInteger(projectStat.count, 2)}"></span><span class="project-arrow project-arrow-muted" aria-hidden="true">—</span></div>
-      <h3 th:text="${project.title()}"></h3><p th:text="${project.description()}"></p>
-      <ul class="project-skills" th:if="${!project.skills().isEmpty()}" aria-label="사용 기술"><li th:each="skill : ${project.skillLabels()}"><img th:src="@{/skill-icons/{file}(file=${skill.iconFile()})}" alt="" width="18" height="18"><span th:text="${skill.name()}"></span></li></ul>
-      <span class="project-detail project-detail-muted">상세 정보 준비 중</span>
-     </article>
     </div>
    </div>
   </section>
-  <p class="empty-projects" th:if="${portfolio.projects().isEmpty()}">프로젝트를 준비하고 있습니다.</p>
+  <section class="portfolio-detail-section" id="experience" th:if="${section == '' or section == 'experience'}" aria-labelledby="experience-heading">
+   <div class="section-heading">
+    <h2 id="experience-heading">Experience</h2>
+    <a class="section-detail-link" th:if="${section == ''}" th:href="@{/experience}">전체 보기 <span aria-hidden="true">→</span></a>
+   </div>
+   <p class="empty-projects" th:if="${portfolio.careers().isEmpty()}">아직 등록된 항목이 없습니다.</p>
+   <div class="detail-list" th:classappend="${section == '' ? 'home-gallery' : ''}">
+    <article class="detail-entry" th:each="item : ${portfolio.careers()}">
+     <div class="career-card-heading">
+      <h3 th:text="${#strings.isEmpty(item.organization()) ? item.title() : item.organization()}"></h3>
+      <span th:if="${!#strings.isEmpty(item.organization()) and !#strings.isEmpty(item.title())}" th:text="${item.title()}"></span>
+     </div>
+     <p th:if="${!#strings.isEmpty(item.period())}" th:text="${item.period()}"></p>
+     <p class="detail-description" th:if="${!#strings.isEmpty(item.description())}" th:text="${item.description()}"></p>
+    </article>
+   </div>
+  </section>
+  <section class="portfolio-detail-section" id="certificates" th:if="${section == '' or section == 'certificates'}" aria-labelledby="certificates-heading">
+   <div class="section-heading">
+    <h2 id="certificates-heading">Certificates</h2>
+    <a class="section-detail-link" th:if="${section == ''}" th:href="@{/certificates}">전체 보기 <span aria-hidden="true">→</span></a>
+   </div>
+   <p class="empty-projects" th:if="${portfolio.certificates().isEmpty()}">아직 등록된 항목이 없습니다.</p>
+   <div class="detail-list" th:classappend="${section == '' ? 'home-gallery' : ''}">
+    <article class="detail-entry" th:each="item : ${portfolio.certificates()}">
+     <h3 th:text="${item.name()}"></h3>
+     <p th:if="${!#strings.isEmpty(item.issuer())}" th:text="${item.issuer()}"></p>
+     <p th:if="${!#strings.isEmpty(item.acquired())}" th:text="${item.acquired()}"></p>
+    </article>
+   </div>
+  </section>
+  <section class="portfolio-detail-section" id="education" th:if="${section == '' or section == 'education'}" aria-labelledby="education-heading">
+   <div class="section-heading">
+    <h2 id="education-heading">Education</h2>
+    <a class="section-detail-link" th:if="${section == ''}" th:href="@{/education}">전체 보기 <span aria-hidden="true">→</span></a>
+   </div>
+   <p class="empty-projects" th:if="${portfolio.education().isEmpty()}">아직 등록된 항목이 없습니다.</p>
+   <div class="detail-list" th:classappend="${section == '' ? 'home-gallery' : ''}">
+    <article class="detail-entry" th:each="item : ${portfolio.education()}">
+     <h3 th:text="${item.displayProgram()}"></h3>
+     <p th:if="${!#strings.isEmpty(item.school())}" th:text="${item.school()}"></p>
+     <p th:if="${!#strings.isEmpty(item.period())}" th:text="${item.period()}"></p>
+    </article>
+   </div>
+  </section>
+  <section class="portfolio-detail-section" id="activities" th:if="${section == '' or section == 'activities'}" aria-labelledby="activities-heading">
+   <div class="section-heading">
+    <h2 id="activities-heading">Activities</h2>
+    <a class="section-detail-link" th:if="${section == ''}" th:href="@{/activities}">전체 보기 <span aria-hidden="true">→</span></a>
+   </div>
+   <p class="empty-projects" th:if="${portfolio.activities().isEmpty()}">아직 등록된 항목이 없습니다.</p>
+   <div class="detail-list" th:classappend="${section == '' ? 'home-gallery' : ''}">
+    <article class="detail-entry" th:each="item : ${portfolio.activities()}">
+     <h3 th:text="${item.title()}"></h3>
+     <p th:if="${!#strings.isEmpty(item.organization())}" th:text="${item.organization()}"></p>
+     <p th:if="${!#strings.isEmpty(item.period())}" th:text="${item.period()}"></p>
+     <p class="detail-description" th:if="${!#strings.isEmpty(item.description())}" th:text="${item.description()}"></p>
+    </article>
+   </div>
+  </section>
  </main>
 </div>
 
-<dialog class="editor-dialog" id="editor-dialog">
- <div class="editor-dialog-inner">
-  <div class="editor-header">
-   <div><p class="eyebrow">Portfolio editor</p><h2>포트폴리오 수정</h2></div>
-   <button class="dialog-close" type="button" id="close-editor" aria-label="닫기">×</button>
-  </div>
-
-  <form id="password-form" class="password-form">
-   <label>편집 비밀번호<input type="password" name="password" autocomplete="current-password" required></label>
-   <button class="button primary" type="submit">확인</button>
-  </form>
-
-  <form id="portfolio-form" class="portfolio-form" hidden>
-   <fieldset>
-    <legend>프로필</legend>
-    <div class="editor-grid" id="profile-editor"></div>
-   </fieldset>
-   <fieldset>
-    <div class="fieldset-heading"><legend>프로젝트</legend><button class="button" type="button" data-add="projects">프로젝트 추가</button></div>
-    <div id="projects-editor"></div>
-   </fieldset>
-   <fieldset>
-    <div class="fieldset-heading"><legend>자격증</legend><button class="button" type="button" data-add="certificates">자격증 추가</button></div>
-    <div id="certificates-editor"></div>
-   </fieldset>
-   <div class="editor-footer"><p id="editor-status" role="status"></p><button class="button primary" type="submit">변경사항 저장</button></div>
-  </form>
- </div>
-</dialog>
 </body>
 </html>
