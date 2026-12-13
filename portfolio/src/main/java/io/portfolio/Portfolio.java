@@ -45,9 +45,10 @@ public record Portfolio(
     public record Career(String title, String organization, String period, String description) {}
 
     public record Project(String title, String description, String repository, @DefaultValue List<String> skills,
-                          String overviewFile) {
+                          String overviewFile, @DefaultValue("false") Boolean teamProject) {
         public Project {
             skills = skills == null ? List.of() : List.copyOf(skills);
+            teamProject = Boolean.TRUE.equals(teamProject);
         }
 
         public List<SkillLabel> skillLabels() {
@@ -55,8 +56,13 @@ public record Portfolio(
         }
 
         public String githubUrl() {
-            return repository != null && repository.matches("[A-Za-z0-9-]+/[A-Za-z0-9_.-]+")
-                    ? "https://github.com/" + repository : null;
+            if (repository == null) return null;
+            String path = repository.strip()
+                    .replaceFirst("(?i)^https://github[.]com/", "")
+                    .replaceFirst("/$", "");
+            return path.matches("[A-Za-z0-9-]+/[A-Za-z0-9_.-]+")
+                    && !path.endsWith("/.") && !path.endsWith("/..")
+                    ? "https://github.com/" + path : null;
         }
     }
 

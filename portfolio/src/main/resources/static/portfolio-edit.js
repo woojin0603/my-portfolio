@@ -23,7 +23,17 @@ function button(text) {
     return node;
 }
 
-const catalog = "Java,Spring Boot,Spring Framework,Kotlin,Python,Django,FastAPI,JavaScript,TypeScript,React,Next.js,Vue,Angular,Svelte,Node.js,Express,HTML,CSS,Tailwind CSS,Go,Rust,C,C++,C#,Swift,PHP,Ruby,MySQL,MongoDB,Oracle,PostgreSQL,SQLite,Redis,Elasticsearch,Docker,Kubernetes,Git,GitHub,GitHub Actions,Jenkins,AWS,Azure,Google Cloud,Linux,Bash,Maven,Gradle,JUnit,Playwright".split(",");
+const catalog = [
+    "Java", "Spring Boot", "Spring Framework", "Spring MVC", "Spring Security", "Spring Data JPA",
+    "Kotlin", "Python", "Django", "FastAPI", "JavaScript", "TypeScript", "React", "Vite", "PWA",
+    "Next.js", "Vue", "Angular", "Svelte", "Node.js", "Express", "HTML", "CSS", "Tailwind CSS",
+    "Go", "Rust", "C", "C++", "C#", "Swift", "PHP", "Ruby",
+    "MySQL", "TiDB", "H2", "MongoDB", "Oracle", "PostgreSQL", "SQLite", "Redis", "Elasticsearch",
+    "Jsoup", "PDFBox", "Firebase Cloud Messaging", "Spring Mail", "SMTP",
+    "Docker", "Docker Compose", "Caddy", "Kubernetes", "Git", "GitHub", "GitHub Actions", "Jenkins",
+    "AWS", "Azure", "Google Cloud", "Oracle Cloud Infrastructure (OCI)", "Linux", "Bash",
+    "Maven", "Gradle", "JUnit", "Playwright"
+];
 
 function skillField(value, asList, set, caption) {
     let skills = asList ? [...(value ?? [])] : (value ?? "").split(/[·,|\r\n]+/).map(s => s.trim()).filter(Boolean);
@@ -133,6 +143,17 @@ function field(data, key, label, type = "text") {
         return root;
     }
     root.append(caption);
+    if (type === "checkbox") {
+        const checkbox = element("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = data[key] === true;
+        checkbox.onchange = () => set(checkbox.checked);
+        const choice = element("label");
+        choice.className = "editor-checkbox";
+        choice.append(checkbox, caption);
+        root.replaceChildren(choice);
+        return root;
+    }
     if (type === "photo" || type === "overview") root.append(uploadField(data[key], type, set));
     else if (type === "date") root.append(dateField(data[key], set));
     else if (type === "degree") {
@@ -145,6 +166,12 @@ function field(data, key, label, type = "text") {
     else {
         const input = element(type === "textarea" ? "textarea" : "input");
         if (type === "email") input.type = "email";
+        if (type === "repository-url") {
+            input.type = "url";
+            input.placeholder = "https://github.com/owner/repository";
+            input.pattern = "https://github[.]com/[A-Za-z0-9\\-]+/[A-Za-z0-9_.\\-]+/?";
+            input.title = "https://github.com/으로 시작하는 GitHub 저장소 주소";
+        }
         input.value = data[key] ?? "";
         input.required = key === "name" || key === "title" || (key === "major" && !data.program);
         input.setAttribute("aria-label", label);
@@ -155,7 +182,9 @@ function field(data, key, label, type = "text") {
 }
 
 const fields = {
-    projects: [["title","프로젝트명"],["description","설명","textarea"],["repository","GitHub 저장소 (소유자/저장소)"],["overviewFile","개요 파일","overview"],["skills","사용 기술","skills"]],
+    projects: [["title","프로젝트명"],["description","설명","textarea"],
+        ["repository","저장소(GitHub 링크)","repository-url"],["overviewFile","개요 파일","overview"],
+        ["teamProject","팀 프로젝트","checkbox"],["skills","사용 기술","skills"]],
     certificates: [["name","자격증명"],["issuer","발급기관"],["acquired","취득일","date"]],
     careers: [["organization","직장명"],["title","직무"],["description","담당 업무","textarea"]],
     education: [["degree","학위","degree"],["major","전공"],["school","학교명"]],
@@ -239,6 +268,9 @@ async function setupEditor() {
         }
         function append(row) {
             if (section === "education") populateLegacyEducation(row);
+            if (section === "projects" && /^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(row.repository ?? "")) {
+                row.repository = "https://github.com/" + row.repository;
+            }
             const article = element("div");
             article.className = "editor-row";
             const grid = element("div");

@@ -58,7 +58,8 @@ portfolio-edit:
 프로필 사진은 `src/main/resources/static/images/`에 넣고 `photo`에
 `/images/profile.jpg` 형식으로 작성합니다.
 
-프로젝트의 `repository`에는 전체 URL이 아닌 `소유자/저장소` 형식을 사용합니다.
+프로젝트의 `repository`에는 `https://github.com/owner/repository` 형식의 저장소 URL을 입력합니다.
+팀 프로젝트는 편집 화면의 체크박스를 선택하거나 YAML에 `team-project: true`를 설정합니다.
 
 ## 주요 구조
 

@@ -85,7 +85,7 @@ class PortfolioEditController {
             return error(HttpStatus.BAD_REQUEST, "GitHub 사용자명 또는 프로필 주소를 입력해 주세요.");
         }
         if (portfolio.projects().stream().anyMatch(p -> hasText(p.repository()) && p.githubUrl() == null)) {
-            return error(HttpStatus.BAD_REQUEST, "저장소는 소유자/저장소 형식으로 입력해 주세요.");
+            return error(HttpStatus.BAD_REQUEST, "올바른 GitHub 저장소 링크를 입력해 주세요.");
         }
         store.save(portfolio);
         return ResponseEntity.noContent().build();

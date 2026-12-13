@@ -1,5 +1,26 @@
 @charset "UTF-8";
 
+.project-card-labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .65rem;
+}
+.team-project-badge {
+    padding: .1rem .45rem;
+    border: 1px solid #48736b;
+    border-radius: .4rem;
+    color: #a5ebdd;
+    font-size: .75rem;
+    font-weight: 600;
+}
+.editor-grid .editor-checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: .5rem;
+}
+.editor-grid .editor-checkbox input[type="checkbox"] { width: auto; }
+
 .editor-row-controls {
     display: flex;
     flex-wrap: wrap;
