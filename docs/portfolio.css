@@ -1,5 +1,26 @@
 @charset "UTF-8";
 
+.project-card-labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .65rem;
+}
+.team-project-badge {
+    padding: .1rem .45rem;
+    border: 1px solid #48736b;
+    border-radius: .4rem;
+    color: #a5ebdd;
+    font-size: .75rem;
+    font-weight: 600;
+}
+.editor-grid .editor-checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: .5rem;
+}
+.editor-grid .editor-checkbox input[type="checkbox"] { width: auto; }
+
 .editor-row-controls {
     display: flex;
     flex-wrap: wrap;
@@ -202,7 +223,7 @@
     border-radius: .5rem;
 }
 .sidebar-nav { flex-wrap: wrap; }
-@font-face{font-family:"Gothic A1";src:url("fonts-GothicA1-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Gothic A1";src:url("fonts/GothicA1-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 :root{color-scheme:dark;--bg:#090c14;--panel:#0f1420;--surface:#151b29;--surface-2:#1b2333;--text:#f5f7fb;--muted:#98a2b3;--line:#293244;--blue:#6c8cff;--cyan:#4fd1c5;--green:#6ce9a6;--purple:#b692f6;font-family:"Pretendard Variable",Pretendard,"SUIT Variable",SUIT,"Noto Sans KR","Gothic A1","Malgun Gothic",sans-serif}
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:var(--bg);font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}h1,h2,h3,p,dl,dd{margin:0}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}img{max-width:100%}
 .portfolio-shell{display:grid;grid-template-columns:22rem minmax(0,1fr);min-height:100vh}
@@ -269,5 +290,3 @@
 .edit-button{width:100%;margin-top:.2rem}.editor-dialog{width:min(92vw,62rem);max-height:90vh;padding:0;border:1px solid #344054;border-radius:1rem;color:var(--text);background:#101622;box-shadow:0 2rem 6rem rgba(0,0,0,.55)}.editor-dialog::backdrop{background:rgba(3,6,12,.78);backdrop-filter:blur(5px)}.editor-dialog-inner{padding:1.5rem}.editor-header{position:sticky;top:-1.5rem;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:-1.5rem -1.5rem 1.25rem;padding:1.3rem 1.5rem;border-bottom:1px solid var(--line);background:#101622}.editor-header h2{margin-top:.2rem;font-size:1.45rem}.dialog-close{width:2.5rem;height:2.5rem;border:0;border-radius:50%;color:#cbd5e1;background:var(--surface-2);font-size:1.5rem;cursor:pointer}.password-form{display:flex;align-items:end;gap:.7rem;max-width:30rem;margin:2rem auto}.password-form label{flex:1}.password-form label,.editor-grid label{display:flex;flex-direction:column;gap:.35rem;color:#b8c2d2;font-size:.82rem}.password-form input,.editor-grid input,.editor-grid textarea{width:100%;border:1px solid #344054;border-radius:.5rem;padding:.65rem .72rem;color:#f4f7fb;background:#0b101a;font:inherit}.editor-grid textarea{min-height:5.5rem;resize:vertical}.portfolio-form fieldset{min-width:0;margin:0 0 1rem;padding:1rem;border:1px solid var(--line);border-radius:.75rem}.portfolio-form legend{font-weight:600}.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.fieldset-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}.fieldset-heading legend{padding:0}.editor-row{padding:1rem 0;border-top:1px solid var(--line)}.editor-row:first-child{border-top:0}.remove-item{margin-top:.7rem;color:#fda29b}.editor-footer{position:sticky;bottom:-1.5rem;display:flex;align-items:center;justify-content:flex-end;gap:1rem;margin:1rem -1.5rem -1.5rem;padding:1rem 1.5rem;border-top:1px solid var(--line);background:#101622}.editor-footer p{margin-right:auto;color:#9fb3d8;font-size:.85rem}
 @media(max-width:40rem){.editor-grid{grid-template-columns:1fr}.password-form{align-items:stretch;flex-direction:column}.editor-dialog-inner{padding:1rem}.editor-header{top:-1rem;margin:-1rem -1rem 1rem;padding:1rem}.editor-footer{bottom:-1rem;margin:1rem -1rem -1rem;padding:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-
-
