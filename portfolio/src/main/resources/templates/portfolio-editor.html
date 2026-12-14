@@ -4,7 +4,7 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
  <title>포트폴리오 수정</title>
  <link rel="stylesheet" th:href="@{/portfolio.css(version=editor-9)}">
- <script defer th:src="@{/portfolio-edit.js(version=editor-9)}"></script>
+ <script defer th:src="@{/portfolio-edit.js(version=editor-10)}"></script>
 </head>
 <body>
 <main class="container portfolio-main" id="editor-page" th:attr="data-editor-url=@{/edit},data-home-url=@{/}">
@@ -45,6 +45,7 @@
  <dialog class="editor-dialog" id="skill-picker">
   <form class="editor-dialog-inner" method="dialog">
    <h2>사용 기술 추가</h2>
+   <label>기술 검색 <input id="skill-search" type="search" placeholder="예: Spring Security"></label>
    <label>목록에서 선택 <select id="skill-options"></select></label>
    <label>직접 입력 <input id="custom-skill" maxlength="80"></label>
    <button class="button" value="cancel">취소</button>

@@ -87,6 +87,9 @@ class PortfolioEditController {
         if (portfolio.projects().stream().anyMatch(p -> hasText(p.repository()) && p.githubUrl() == null)) {
             return error(HttpStatus.BAD_REQUEST, "올바른 GitHub 저장소 링크를 입력해 주세요.");
         }
+        if (portfolio.projects().stream().anyMatch(p -> hasText(p.deploymentUrl()) && p.liveUrl() == null)) {
+            return error(HttpStatus.BAD_REQUEST, "배포 주소는 https:// 또는 http://로 시작하는 웹 주소를 입력해 주세요.");
+        }
         store.save(portfolio);
         return ResponseEntity.noContent().build();
     }

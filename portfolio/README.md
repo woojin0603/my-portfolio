@@ -59,6 +59,9 @@ portfolio-edit:
 `/images/profile.jpg` 형식으로 작성합니다.
 
 프로젝트의 `repository`에는 `https://github.com/owner/repository` 형식의 저장소 URL을 입력합니다.
+공개 서비스 주소가 있으면 편집 화면의 **배포 URL** 또는 YAML의 `deployment-url`에 입력합니다.
+
+기술 아이콘은 [Devicon](https://github.com/devicons/devicon)과 [Spring 공식 프로젝트 목록](https://spring.io/projects)에서 가져왔습니다. Spring Data JPA는 공식 페이지에 표시되는 Spring Data 아이콘을 사용합니다. 개별 로고가 연결되지 않은 기술에는 공통 아이콘을 표시합니다.
 팀 프로젝트는 편집 화면의 체크박스를 선택하거나 YAML에 `team-project: true`를 설정합니다.
 
 ## 주요 구조

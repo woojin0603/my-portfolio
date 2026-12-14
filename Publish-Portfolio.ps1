@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+﻿#Requires -Version 5.1
 param(
     [uri] $BaseUrl = 'http://localhost:8082/',
     [string] $ProjectRoot = 'C:\Users\kwi07\OneDrive\Desktop\project\my_potpolio\portfolio',
@@ -6,8 +6,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$repo = 'https://github.com/woojin0603/my-potpolio.git'
-$publicUrl = 'https://woojin0603.github.io/my-potpolio/'
+$repo = 'https://github.com/woojin0603/my-portfolio.git'
+$publicUrl = 'https://woojin0603.github.io/my-portfolio/'
 $runRoot = [IO.Path]::Combine([IO.Path]::GetTempPath(), 'portfolio-pages-' + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $runRoot | Out-Null
 $Destination = Join-Path $runRoot 'public'
@@ -20,7 +20,7 @@ function Export-PublicSite([uri] $BaseUrl, [string] $ProjectRoot, [string] $Dest
     $assets = [Collections.Generic.HashSet[string]]::new()
 
     function Read-Page([string] $Route) {
-        $response = Invoke-WebRequest -Uri ([uri]::new($BaseUrl, $Route)) -MaximumRedirection 0 -TimeoutSec 20
+        $response = Invoke-WebRequest -Uri ([uri]::new($BaseUrl, $Route)) -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 20
         if ($response.Headers['Content-Type'] -notlike '*text/html*') { throw "Expected HTML for $Route" }
         $response.Content
     }
@@ -44,18 +44,18 @@ function Export-PublicSite([uri] $BaseUrl, [string] $ProjectRoot, [string] $Dest
             [void]$assets.Add($path)
             return $name + '="' + $raw.Substring(1) + '"'
         })
-        $html | Set-Content -LiteralPath (Join-Path $export $pages[$route]) -Encoding utf8NoBOM
+        [IO.File]::WriteAllText((Join-Path $export $pages[$route]), $html)
     }
     foreach ($asset in $assets) {
         $file = Join-Path $export $asset.Substring(1)
         $parent = Split-Path $file
         if (!(Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent | Out-Null }
-        Invoke-WebRequest -Uri ([uri]::new($BaseUrl, $asset)) -MaximumRedirection 0 -TimeoutSec 20 -OutFile $file
+        Invoke-WebRequest -Uri ([uri]::new($BaseUrl, $asset)) -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 20 -OutFile $file
         if ((Get-Item -LiteralPath $file).Length -eq 0) { throw "Empty asset: $asset" }
     }
     $css = Join-Path $export 'portfolio.css'
-    (Get-Content -Raw -LiteralPath $css).Replace('url("/fonts/', 'url("fonts/') |
-        Set-Content -LiteralPath $css -Encoding utf8NoBOM
+    $cssText = [IO.File]::ReadAllText($css).Replace('url("/fonts/', 'url("fonts/')
+    [IO.File]::WriteAllText($css, $cssText)
     $fonts = New-Item -ItemType Directory -Path (Join-Path $export 'fonts')
     Copy-Item -LiteralPath @(
         (Join-Path $ProjectRoot 'src/main/resources/fonts/GothicA1-Regular.ttf'),
@@ -63,7 +63,8 @@ function Export-PublicSite([uri] $BaseUrl, [string] $ProjectRoot, [string] $Dest
     ) -Destination $fonts.FullName
     Copy-Item -LiteralPath (Join-Path $ProjectRoot 'src/main/resources/static/skill-icons/DEVICON-LICENSE.txt') -Destination $export
     New-Item -ItemType File -Path (Join-Path $export '.nojekyll') | Out-Null
-    if ((Get-Content -LiteralPath (Join-Path $export 'portfolio.pdf') -AsByteStream -TotalCount 5) -join ',' -ne '37,80,68,70,45') {
+    $pdfBytes = [IO.File]::ReadAllBytes((Join-Path $export 'portfolio.pdf'))
+    if ($pdfBytes.Length -lt 5 -or [Text.Encoding]::ASCII.GetString($pdfBytes, 0, 5) -ne '%PDF-') {
         throw 'The portfolio PDF response is invalid.'
     }
     "Exported $($pages.Count) pages and $($assets.Count) referenced assets"
@@ -88,7 +89,7 @@ try {
         }
     }
     foreach ($page in Get-ChildItem -LiteralPath $Destination -Filter '*.html') {
-        $html = Get-Content -Raw -LiteralPath $page.FullName
+        $html = [IO.File]::ReadAllText($page.FullName)
         if ($html -match '(?:href|src)="/(?!/)|/edit/login|portfolio-edit\.js') {
             throw "페이지에 절대 경로 또는 편집 링크가 남아 있습니다: $($page.Name)"
         }

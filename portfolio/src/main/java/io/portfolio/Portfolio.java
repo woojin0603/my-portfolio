@@ -1,5 +1,6 @@
 package io.portfolio;
 
+import java.net.URI;
 import java.util.List;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -33,6 +34,10 @@ public record Portfolio(
         return SkillLabel.parseSummary(skillsSummary);
     }
 
+    public SkillLabel.Category[] skillCategories() {
+        return SkillLabel.Category.values();
+    }
+
     public String githubUrl() {
         if (githubUsername == null) return null;
         String username = githubUsername.strip()
@@ -45,7 +50,7 @@ public record Portfolio(
     public record Career(String title, String organization, String period, String description) {}
 
     public record Project(String title, String description, String repository, @DefaultValue List<String> skills,
-                          String overviewFile, @DefaultValue("false") Boolean teamProject) {
+                          String overviewFile, @DefaultValue("false") Boolean teamProject, String deploymentUrl) {
         public Project {
             skills = skills == null ? List.of() : List.copyOf(skills);
             teamProject = Boolean.TRUE.equals(teamProject);
@@ -63,6 +68,21 @@ public record Portfolio(
             return path.matches("[A-Za-z0-9-]+/[A-Za-z0-9_.-]+")
                     && !path.endsWith("/.") && !path.endsWith("/..")
                     ? "https://github.com/" + path : null;
+        }
+
+        public String liveUrl() {
+            if (deploymentUrl == null || deploymentUrl.isBlank()) return null;
+            try {
+                URI uri = URI.create(deploymentUrl.strip());
+                String scheme = uri.getScheme();
+                if (("https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme))
+                        && uri.getHost() != null && uri.getUserInfo() == null) {
+                    return uri.toASCIIString();
+                }
+            } catch (IllegalArgumentException invalidUrl) {
+                return null;
+            }
+            return null;
         }
     }
 

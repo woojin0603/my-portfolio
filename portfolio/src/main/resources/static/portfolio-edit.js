@@ -25,14 +25,20 @@ function button(text) {
 
 const catalog = [
     "Java", "Spring Boot", "Spring Framework", "Spring MVC", "Spring Security", "Spring Data JPA",
+    "Spring WebFlux", "Spring Batch", "Spring Cloud", "Spring Actuator", "Hibernate", "Querydsl", "JDBC",
     "Kotlin", "Python", "Django", "FastAPI", "JavaScript", "TypeScript", "React", "Vite", "PWA",
     "Next.js", "Vue", "Angular", "Svelte", "Node.js", "Express", "HTML", "CSS", "Tailwind CSS",
-    "Go", "Rust", "C", "C++", "C#", "Swift", "PHP", "Ruby",
+    "Go", "Rust", "C", "C++", "C#", "Swift", "PHP", "Ruby", "Dart", "Scala", "R", "Lua", "Groovy", "Elixir",
     "MySQL", "TiDB", "H2", "MongoDB", "Oracle", "PostgreSQL", "SQLite", "Redis", "Elasticsearch",
     "Jsoup", "PDFBox", "Firebase Cloud Messaging", "Spring Mail", "SMTP",
     "Docker", "Docker Compose", "Caddy", "Kubernetes", "Git", "GitHub", "GitHub Actions", "Jenkins",
     "AWS", "Azure", "Google Cloud", "Oracle Cloud Infrastructure (OCI)", "Linux", "Bash",
-    "Maven", "Gradle", "JUnit", "Playwright"
+    "SQL Server", "MariaDB", "DynamoDB", "Neo4j", "Cassandra", "Supabase", "Firestore",
+    "Flask", "NestJS", "Laravel", "Rails", ".NET", "ASP.NET Core", "REST API", "GraphQL", "gRPC",
+    "Apache Kafka", "RabbitMQ", "Apache Tomcat", "Nginx",
+    "Flutter", "Android", "React Native", "Redux", "Bootstrap", "Sass", "Webpack", "Storybook", "Nuxt",
+    "Maven", "Gradle", "JUnit", "Playwright", "Jest", "Selenium", "Postman",
+    "Terraform", "GitLab", "Grafana", "Prometheus"
 ];
 
 function skillField(value, asList, set, caption) {
@@ -56,8 +62,16 @@ function skillField(value, asList, set, caption) {
     add.onclick = () => {
         const picker = document.querySelector("#skill-picker");
         const options = picker.querySelector("select");
-        const custom = picker.querySelector("input");
-        options.replaceChildren(new Option("기술 선택", ""), ...catalog.map(skill => new Option(skill)));
+        const custom = picker.querySelector("#custom-skill");
+        const search = picker.querySelector("#skill-search");
+        function showOptions() {
+            const matched = catalog.filter(skill => skill.toLowerCase().includes(search.value.trim().toLowerCase()));
+            options.replaceChildren(new Option(matched.length ? "기술 선택" : "검색 결과 없음", ""),
+                ...matched.map(skill => new Option(skill)));
+        }
+        search.value = "";
+        search.oninput = showOptions;
+        showOptions();
         custom.value = "";
         picker.returnValue = "";
         picker.onclose = () => {
@@ -166,6 +180,11 @@ function field(data, key, label, type = "text") {
     else {
         const input = element(type === "textarea" ? "textarea" : "input");
         if (type === "email") input.type = "email";
+        if (type === "deployment-url") {
+            input.type = "url";
+            input.placeholder = "https://example.com/";
+            input.pattern = "https?://.+";
+        }
         if (type === "repository-url") {
             input.type = "url";
             input.placeholder = "https://github.com/owner/repository";
@@ -183,7 +202,8 @@ function field(data, key, label, type = "text") {
 
 const fields = {
     projects: [["title","프로젝트명"],["description","설명","textarea"],
-        ["repository","저장소(GitHub 링크)","repository-url"],["overviewFile","개요 파일","overview"],
+        ["repository","저장소(GitHub 링크)","repository-url"],["deploymentUrl","배포 URL","deployment-url"],
+        ["overviewFile","개요 파일","overview"],
         ["teamProject","팀 프로젝트","checkbox"],["skills","사용 기술","skills"]],
     certificates: [["name","자격증명"],["issuer","발급기관"],["acquired","취득일","date"]],
     careers: [["organization","직장명"],["title","직무"],["description","담당 업무","textarea"]],
