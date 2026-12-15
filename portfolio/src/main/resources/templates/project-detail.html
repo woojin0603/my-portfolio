@@ -2,21 +2,21 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
- <title th:text="|${project.title()} · ${portfolio.name()} · Portfolio|">프로젝트 상세 · Portfolio</title>
- <meta name="application-name" content="Portfolio">
- <link rel="stylesheet" th:href="@{/portfolio.css(version=project-readability-21)}">
+ <title th:text="|${project.title()} · ${portfolio.name()} · Potpolio|">프로젝트 상세 · Potpolio</title>
+ <meta name="application-name" content="Potpolio">
+ <link rel="stylesheet" th:href="@{/portfolio.css(version=project-page-26)}">
 </head>
 <body>
 <main class="container project-page">
  <nav class="project-page-nav" aria-label="프로젝트 이동">
-  <a th:href="@{/#projects}"><span aria-hidden="true">←</span> 메인의 프로젝트 목록</a>
-  <a th:href="@{/}">포트폴리오 홈</a>
+  <a th:href="@{/#projects}"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+
  </nav>
  <header class="project-hero">
   <div class="project-hero-copy">
    <span class="team-project-badge" th:if="${project.teamProject()}">팀 프로젝트</span>
    <h1 th:text="${project.title()}"></h1>
-   <p th:if="${!#strings.isEmpty(project.description())}" th:text="${project.description()}"></p>
+
   </div>
   <div class="project-hero-actions" th:if="${project.githubUrl() != null or project.liveUrl() != null}">
    <a class="button primary" th:if="${project.liveUrl() != null}" th:href="${project.liveUrl()}"
@@ -25,29 +25,49 @@
       target="_blank" rel="noopener noreferrer">GitHub 저장소 <span aria-hidden="true">↗</span></a>
   </div>
  </header>
- <section class="project-page-panel project-page-stack" th:if="${!project.skills().isEmpty()}" aria-labelledby="project-stack-heading">
-  <h2 id="project-stack-heading">사용 기술</h2>
-  <ul class="project-skills">
-   <li th:each="skill : ${project.skillLabels()}" th:attr="data-skill-category=${skill.category().key()}"
-       th:title="${skill.category().label()}">
-    <img th:src="@{/skill-icons/{file}(file=${skill.iconFile()})}" alt="" width="18" height="18">
-    <span th:text="${skill.name()}"></span>
-   </li>
-  </ul>
- </section>
- <section class="project-page-panel" th:if="${project.overviewFile() != null and project.overviewFile().matches('/media/[0-9a-f-]{36}[.](png|jpg|pdf|md|txt)')}"
+ <div class="project-detail-layout">
+  <section class="project-page-panel project-description" th:if="${!#strings.isEmpty(project.description())}"
+           aria-labelledby="project-description-heading">
+   <h2 id="project-description-heading">프로젝트 소개</h2>
+   <p th:text="${project.description()}"></p>
+  </section>
+  <section class="project-page-panel project-page-stack" th:if="${!project.skills().isEmpty()}"
+           th:with="labels=${project.skillLabels()}" aria-labelledby="project-stack-heading">
+   <div class="project-page-panel-heading">
+    <h2 id="project-stack-heading">사용 기술</h2>
+    <a class="project-detail-jump" th:if="${overview.available()}" href="#project-overview-heading">개요 바로 보기 <span aria-hidden="true">↓</span></a>
+   </div>
+   <div class="project-stack-groups">
+    <th:block th:each="category : ${portfolio.skillCategories()}">
+     <th:block th:with="group=${labels.?[category() == #ctx.getVariable('category')]}">
+      <section class="project-stack-group" th:if="${!group.isEmpty()}">
+       <h3 th:text="${category.label()}"></h3>
+       <ul class="project-skills">
+        <li th:each="skill : ${group}" th:attr="data-skill-category=${category.key()}">
+         <img th:src="@{/skill-icons/{file}(file=${skill.iconFile()},version=2)}" alt="" width="18" height="18">
+         <span th:text="${skill.name()}"></span>
+        </li>
+       </ul>
+      </section>
+     </th:block>
+    </th:block>
+   </div>
+  </section>
+ <section class="project-page-panel project-overview" th:if="${overview.available()}"
           aria-labelledby="project-overview-heading">
   <div class="project-page-panel-heading">
    <h2 id="project-overview-heading">프로젝트 개요</h2>
-   <a class="button" th:href="@{${project.overviewFile()}}" target="_blank" rel="noopener">개요 파일 열기 <span aria-hidden="true">↗</span></a>
+   <a class="button" th:href="@{${project.overviewFile()}}" download>원본 다운로드</a>
   </div>
-  <div class="project-overview-viewer">
-   <img th:if="${project.overviewFile().matches('.*[.](png|jpg)')}" th:src="@{${project.overviewFile()}}"
+  <div class="project-overview-content">
+   <img th:if="${overview.image()}" th:src="@{${project.overviewFile()}}"
         th:alt="|${project.title()} 프로젝트 개요|" loading="lazy">
-   <iframe th:unless="${project.overviewFile().matches('.*[.](png|jpg)')}" title="프로젝트 개요 파일"
-           th:src="@{${project.overviewFile()}}" loading="lazy"></iframe>
+   <img th:each="page, status : ${overview.pages()}" th:src="@{${page}}"
+        th:alt="|${project.title()} 프로젝트 개요 ${status.count}페이지|" loading="lazy">
+   <div class="project-overview-text" th:if="${overview.text() != null}" th:text="${overview.text()}"></div>
   </div>
  </section>
+ </div>
 </main>
 </body>
 </html>

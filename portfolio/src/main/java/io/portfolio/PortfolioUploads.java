@@ -1,6 +1,11 @@
 package io.portfolio;
 
 import java.io.IOException;
+import java.io.ByteArrayOutputStream;
+import java.util.stream.IntStream;
+import javax.imageio.ImageIO;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.rendering.PDFRenderer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -71,5 +76,48 @@ class PortfolioUploads {
                 .contentType(MediaType.parseMediaType(TYPES.get(id.substring(id.lastIndexOf('.') + 1))))
                 .header("X-Content-Type-Options", "nosniff")
                 .body(new FileSystemResource(path));
+    }
+
+    record Overview(boolean available, boolean image, String text, java.util.List<String> pages) {}
+
+    static Overview overview(String url) {
+        if (url == null || !url.matches("/media/[0-9a-f-]{36}\\.(png|jpg|pdf|md|txt)")) {
+            return new Overview(false, false, null, java.util.List.of());
+        }
+        Path path = DIRECTORY.resolve(url.substring("/media/".length()));
+        if (!Files.isRegularFile(path)) return new Overview(false, false, null, java.util.List.of());
+        try {
+            if (url.endsWith(".pdf")) {
+                try (var pdf = Loader.loadPDF(path.toFile())) {
+                    var pages = IntStream.rangeClosed(1, Math.min(12, pdf.getNumberOfPages()))
+                            .mapToObj(number -> "/media/previews/" + url.substring("/media/".length(), url.length() - 4) + "-page-" + number + ".png").toList();
+                    return new Overview(true, false, null, pages);
+                }
+            }
+            if (url.endsWith(".md") || url.endsWith(".txt")) {
+                return new Overview(true, false, Files.readString(path), java.util.List.of());
+            }
+            return new Overview(true, true, null, java.util.List.of());
+        } catch (IOException ex) {
+            return new Overview(true, false, null, java.util.List.of());
+        }
+    }
+
+    @GetMapping(path = "/media/previews/{id}-page-{number}.png", produces = MediaType.IMAGE_PNG_VALUE)
+    byte[] preview(@PathVariable("id") String id, @PathVariable("number") int number) throws IOException {
+        if (!id.matches("[0-9a-f-]{36}") || number < 1 || number > 12) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        Path path = DIRECTORY.resolve(id + ".pdf");
+        if (!Files.isRegularFile(path)) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        try (var pdf = Loader.loadPDF(path.toFile())) {
+            if (number > pdf.getNumberOfPages()) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            var box = pdf.getPage(number - 1).getCropBox();
+            float scale = Math.min(2, 1680 / Math.max(box.getWidth(), box.getHeight()));
+            var image = new PDFRenderer(pdf).renderImage(number - 1, scale);
+            var bytes = new ByteArrayOutputStream();
+            ImageIO.write(image, "png", bytes);
+            return bytes.toByteArray();
+        }
     }
 }

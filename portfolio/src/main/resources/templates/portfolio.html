@@ -2,8 +2,10 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
- <title th:text="|${portfolio.name()} · Portfolio|">Portfolio</title>
- <meta name="application-name" content="Portfolio">
+ <title th:text="|${portfolio.name()} - Potpolio|">Potpolio</title>
+ <meta property="og:title" th:content="|${portfolio.name()} - Potpolio|">
+ <meta property="og:type" content="website">
+ <meta name="application-name" content="Potpolio">
  <link rel="stylesheet" th:href="@{/portfolio.css(version=portfolio-brand-22)}">
  <script th:if="${section == ''}" defer th:src="@{/portfolio-navigation.js(version=2)}"></script>
  <script th:if="${section == ''}" defer th:src="@{/portfolio-gallery.js(version=2)}"></script>
@@ -15,7 +17,7 @@
    <a class="brand" th:href="@{/}" aria-label="포트폴리오 홈">
     <span>Potpolio</span>
    </a>
-   <span class="availability"><span aria-hidden="true"></span> Portfolio 2026</span>
+   <span class="availability"><span aria-hidden="true"></span> Potpolio 2026</span>
   </div>
   <div class="portrait">
    <img th:if="${!#strings.isEmpty(portfolio.photo())}" th:src="@{${portfolio.photo()}}" alt="프로필 사진">
@@ -64,7 +66,7 @@
     <ul class="tech-panel-list">
      <li th:each="skill : ${skills}" th:attr="data-skill-category=${skill.category().key()}"
          th:title="${skill.category().label()}">
-      <img th:src="@{/skill-icons/{file}(file=${skill.iconFile()})}" alt="" width="24" height="24">
+      <img th:src="@{/skill-icons/{file}(file=${skill.iconFile()},version=2)}" alt="" width="24" height="24">
       <span th:text="${skill.name()}"></span>
      </li>
     </ul>
@@ -95,7 +97,7 @@
        <ul class="project-skills" th:if="${!project.skills().isEmpty()}" aria-label="사용 기술">
         <li th:each="skill : ${project.skillLabels()}" th:attr="data-skill-category=${skill.category().key()}"
             th:title="${skill.category().label()}">
-         <img th:src="@{/skill-icons/{file}(file=${skill.iconFile()})}" alt="" width="18" height="18">
+         <img th:src="@{/skill-icons/{file}(file=${skill.iconFile()},version=2)}" alt="" width="18" height="18">
          <span th:text="${skill.name()}"></span>
         </li>
        </ul>

@@ -6,8 +6,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$repo = 'https://github.com/woojin0603/my-portfolio.git'
-$publicUrl = 'https://woojin0603.github.io/my-portfolio/'
+$repo = 'https://github.com/woojin0603/my-potpolio.git'
+$publicUrl = 'https://woojin0603.github.io/my-potpolio/'
 $runRoot = [IO.Path]::Combine([IO.Path]::GetTempPath(), 'portfolio-pages-' + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $runRoot | Out-Null
 $Destination = Join-Path $runRoot 'public'
@@ -38,7 +38,7 @@ function Export-PublicSite([uri] $BaseUrl, [string] $ProjectRoot, [string] $Dest
             $path, $suffix = $raw -split '(?=[?#])', 2
             $name = $match.Groups['name'].Value
             if ($pages.Contains($path)) { return $name + '="' + $pages[$path] + $suffix + '"' }
-            if ($path -notmatch '^/(portfolio\.css|portfolio-(navigation|gallery)\.js|portfolio\.pdf|skill-icons/[a-z0-9-]+\.svg|media/[a-f0-9-]{36}\.(png|jpg|pdf|md|txt)|images/[A-Za-z0-9_.-]+\.(png|jpg|jpeg|webp|avif))$') {
+            if ($path -notmatch '^/(portfolio\.css|portfolio-(navigation|gallery)\.js|portfolio\.pdf|skill-icons/[a-z0-9-]+\.svg|media/[a-f0-9-]{36}\.(png|jpg|pdf|md|txt)|media/previews/[a-f0-9-]{36}-page-([1-9]|1[0-2])\.png|images/[A-Za-z0-9_.-]+\.(png|jpg|jpeg|webp|avif))$') {
                 throw "Unexpected local URL in export: $path"
             }
             [void]$assets.Add($path)

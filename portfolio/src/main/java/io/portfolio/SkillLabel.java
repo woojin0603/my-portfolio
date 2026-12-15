@@ -20,18 +20,18 @@ public record SkillLabel(String name, String iconFile) {
             case "spring", "spring boot", "springboot", "spring framework", "spring mvc", "spring security",
                     "spring data jpa", "jpa", "hibernate", "querydsl", "jdbc", "spring mail", "django",
                     "fastapi", "node", "node.js", "nodejs", "express", "express.js", "jsoup", "pdfbox",
-                    "spring webflux", "spring batch", "spring cloud", "spring actuator", "flask", "nestjs",
+                    "spring webflux", "spring batch", "spring cloud", "spring actuator", "spring boot actuator", "flask", "nestjs",
                     "laravel", "rails", ".net", ".net core", "asp.net core", "graphql", "grpc", "rest api",
                     "kafka", "apache kafka", "rabbitmq", "tomcat", "apache tomcat" -> Category.BACKEND;
             case "react", "react.js", "vite", "next.js", "vue", "vue.js", "angular", "svelte", "html",
-                    "html5", "css", "css3", "tailwind css", "tailwind", "pwa", "thymeleaf", "leaflet", "vite.js",
-                    "nextjs", "flutter", "android", "react native", "redux", "bootstrap", "sass", "webpack",
+                    "html5", "css", "css3", "tailwind css", "tailwind", "pwa", "thymeleaf", "leaflet", "leaflet.js", "progressive web app", "vite.js",
+                    "nextjs", "flutter", "android", "android webview", "react native", "redux", "bootstrap", "sass", "webpack",
                     "storybook", "nuxt", "angularjs", "webview" -> Category.FRONTEND;
             case "mysql", "tidb", "tidb cloud", "h2", "mongodb", "mongo db", "mongo", "oracle",
                     "oracle database", "oracle db", "postgresql", "postgres", "sqlite", "redis",
                     "elasticsearch", "sql", "database", "데이터베이스", "h2 database", "sql server",
                     "microsoft sql server", "mssql", "mariadb", "dynamodb", "neo4j", "cassandra",
-                    "supabase", "firestore" -> Category.DATABASE;
+                    "supabase", "firestore", "cloud firestore" -> Category.DATABASE;
             default -> Category.TOOLING;
         };
     }
@@ -65,7 +65,7 @@ public record SkillLabel(String name, String iconFile) {
     }
 
     private static String normalizedName(String name) {
-        return name.toLowerCase(Locale.ROOT).replaceFirst("\\s+v?\\d+(?:[.]\\d+)*$", "");
+        return name.strip().toLowerCase(Locale.ROOT).replaceFirst("\\s+v?\\d+(?:[.]\\d+)*$", "");
     }
 
     private static String iconFor(String name) {
@@ -125,14 +125,14 @@ public record SkillLabel(String name, String iconFile) {
             case "aws", "amazon web services" -> "amazonwebservices.svg";
             case "jenkins" -> "jenkins.svg";
             case "github actions" -> "githubactions.svg";
-            case "junit" -> "junit.svg";
+            case "junit", "junit4", "junit5", "junit6", "junit jupiter" -> "junit.svg";
             case "playwright" -> "playwright.svg";
             case "tomcat", "apache tomcat" -> "tomcat.svg";
             case "nginx" -> "nginx.svg";
             case "gitlab" -> "gitlab.svg";
             case "terraform" -> "terraform.svg";
             case "flutter" -> "flutter.svg";
-            case "android" -> "android.svg";
+            case "android", "android webview" -> "android.svg";
             case "dart" -> "dart.svg";
             case ".net", ".net core", "asp.net core" -> "dotnetcore.svg";
             case "express", "express.js" -> "express.svg";
@@ -145,7 +145,14 @@ public record SkillLabel(String name, String iconFile) {
             case "prometheus" -> "prometheus.svg";
             case "sql server", "microsoft sql server", "mssql" -> "microsoftsqlserver.svg";
             case "docker compose" -> "docker.svg";
-            case "h2", "h2 database", "tidb", "tidb cloud" -> "database.svg";
+            case "h2", "h2 database" -> "database.svg";
+            case "tidb", "tidb cloud" -> "tidb.svg";
+            case "leaflet", "leaflet.js" -> "leaflet.svg";
+            case "pwa", "progressive web app" -> "pwa.svg";
+            case "caddy", "caddy server" -> "caddy.svg";
+            case "render", "render.com" -> "render.svg";
+            case "thymeleaf" -> "thymeleaf.svg";
+            case "firestore", "cloud firestore" -> "firebase.svg";
             case "bootstrap" -> "bootstrap.svg";
             case "cassandra" -> "cassandra.svg";
             case "dynamodb" -> "dynamodb.svg";

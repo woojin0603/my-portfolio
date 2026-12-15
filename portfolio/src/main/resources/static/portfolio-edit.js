@@ -27,7 +27,7 @@ const catalog = [
     "Java", "Spring Boot", "Spring Framework", "Spring MVC", "Spring Security", "Spring Data JPA",
     "Spring WebFlux", "Spring Batch", "Spring Cloud", "Spring Actuator", "Hibernate", "Querydsl", "JDBC",
     "Kotlin", "Python", "Django", "FastAPI", "JavaScript", "TypeScript", "React", "Vite", "PWA",
-    "Next.js", "Vue", "Angular", "Svelte", "Node.js", "Express", "HTML", "CSS", "Tailwind CSS",
+    "Next.js", "Vue", "Angular", "Svelte", "Node.js", "Express", "HTML", "CSS", "Tailwind CSS", "Thymeleaf", "Leaflet",
     "Go", "Rust", "C", "C++", "C#", "Swift", "PHP", "Ruby", "Dart", "Scala", "R", "Lua", "Groovy", "Elixir",
     "MySQL", "TiDB", "H2", "MongoDB", "Oracle", "PostgreSQL", "SQLite", "Redis", "Elasticsearch",
     "Jsoup", "PDFBox", "Firebase Cloud Messaging", "Spring Mail", "SMTP",
@@ -36,8 +36,8 @@ const catalog = [
     "SQL Server", "MariaDB", "DynamoDB", "Neo4j", "Cassandra", "Supabase", "Firestore",
     "Flask", "NestJS", "Laravel", "Rails", ".NET", "ASP.NET Core", "REST API", "GraphQL", "gRPC",
     "Apache Kafka", "RabbitMQ", "Apache Tomcat", "Nginx",
-    "Flutter", "Android", "React Native", "Redux", "Bootstrap", "Sass", "Webpack", "Storybook", "Nuxt",
-    "Maven", "Gradle", "JUnit", "Playwright", "Jest", "Selenium", "Postman",
+    "Flutter", "Android", "Android WebView", "React Native", "Redux", "Bootstrap", "Sass", "Webpack", "Storybook", "Nuxt",
+    "Maven", "Gradle", "JUnit 5", "Playwright", "Jest", "Selenium", "Postman",
     "Terraform", "GitLab", "Grafana", "Prometheus"
 ];
 

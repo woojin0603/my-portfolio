@@ -44,7 +44,9 @@ class PortfolioController {
             throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND);
         }
         model.addAttribute("portfolio", portfolio);
-        model.addAttribute("project", portfolio.projects().get(number - 1));
+        var project = portfolio.projects().get(number - 1);
+        model.addAttribute("project", project);
+        model.addAttribute("overview", PortfolioUploads.overview(project.overviewFile()));
         return "project-detail";
     }
 
