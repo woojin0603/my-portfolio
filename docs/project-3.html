@@ -4,7 +4,7 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
  <title>Ieum Counseling · WooJin Kim · Potpolio</title>
  <meta name="application-name" content="Potpolio">
- <link rel="stylesheet" href="portfolio.css?version=project-page-26">
+ <link rel="stylesheet" href="portfolio.css?version=project-page-30">
 </head>
 <body>
 <main class="container project-page">
@@ -22,8 +22,33 @@
    
    <a class="button" href="https://github.com/woojin0603/ieum-counseling.git"
       target="_blank" rel="noopener noreferrer">GitHub 저장소 <span aria-hidden="true">↗</span></a>
+   <button class="button" type="button" aria-haspopup="dialog"
+           aria-controls="project-troubleshooting" onclick="document.getElementById('project-troubleshooting').showModal()">Troubleshooting</button>
   </div>
  </header>
+ <dialog id="project-troubleshooting" class="project-troubleshooting"
+         aria-labelledby="project-troubleshooting-heading">
+  <div class="project-troubleshooting-heading">
+   <h2 id="project-troubleshooting-heading">Troubleshooting</h2>
+   <form method="dialog"><button class="button" autofocus>Close</button></form>
+  </div>
+  <ul class="troubleshooting-cases">
+   <li class="troubleshooting-case">
+    <h3>동시 상담 신청 시 중복 예약 방지</h3>
+    <dl>
+     <div><dt>Problem</dt><dd>같은 시간대의 상담 신청이나 일정 변경이 겹칠 때 중복 확인 결과가 달라질 수 있음</dd></div>
+     <div><dt>Solution</dt><dd>트랜잭션 안에서 비관적 쓰기 잠금을 획득한 뒤 중복 확인과 저장 처리</dd></div>
+    </dl>
+   </li>
+   <li class="troubleshooting-case">
+    <h3>관리자 상담 조회 조건 조합</h3>
+    <dl>
+     <div><dt>Problem</dt><dd>상담 분야·상태·기간 등 조회 조건 조합에 따라 필요한 검색 범위가 달라짐</dd></div>
+     <div><dt>Solution</dt><dd>입력된 조건만 Querydsl로 조합해 DB에서 필터링 처리</dd></div>
+    </dl>
+   </li>
+  </ul>
+ </dialog>
  <div class="project-detail-layout">
   <section class="project-page-panel project-description" aria-labelledby="project-description-heading">
    <h2 id="project-description-heading">프로젝트 소개</h2>
@@ -57,16 +82,16 @@
        <h3>Backend</h3>
        <ul class="project-skills">
         <li data-skill-category="backend">
+         <img src="skill-icons/code.svg?version=2" alt="" width="18" height="18">
+         <span>Querydsl</span>
+        </li>
+        <li data-skill-category="backend">
          <img src="skill-icons/spring-boot.svg?version=2" alt="" width="18" height="18">
          <span>Spring Boot</span>
         </li>
         <li data-skill-category="backend">
          <img src="skill-icons/spring-data.svg?version=2" alt="" width="18" height="18">
          <span>Spring Data JPA</span>
-        </li>
-        <li data-skill-category="backend">
-         <img src="skill-icons/code.svg?version=2" alt="" width="18" height="18">
-         <span>Querydsl</span>
         </li>
        </ul>
       </section>
@@ -77,12 +102,12 @@
        <h3>Frontend</h3>
        <ul class="project-skills">
         <li data-skill-category="frontend">
-         <img src="skill-icons/html5.svg?version=2" alt="" width="18" height="18">
-         <span>HTML</span>
-        </li>
-        <li data-skill-category="frontend">
          <img src="skill-icons/css3.svg?version=2" alt="" width="18" height="18">
          <span>CSS</span>
+        </li>
+        <li data-skill-category="frontend">
+         <img src="skill-icons/html5.svg?version=2" alt="" width="18" height="18">
+         <span>HTML</span>
         </li>
        </ul>
       </section>

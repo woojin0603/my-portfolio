@@ -4,7 +4,7 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
  <title>Public Job Hub · WooJin Kim · Potpolio</title>
  <meta name="application-name" content="Potpolio">
- <link rel="stylesheet" href="portfolio.css?version=project-page-26">
+ <link rel="stylesheet" href="portfolio.css?version=project-page-30">
 </head>
 <body>
 <main class="container project-page">
@@ -23,8 +23,33 @@
       target="_blank" rel="noopener noreferrer">배포 사이트 <span aria-hidden="true">↗</span></a>
    <a class="button" href="https://github.com/woojin0603/job-portal.git"
       target="_blank" rel="noopener noreferrer">GitHub 저장소 <span aria-hidden="true">↗</span></a>
+   <button class="button" type="button" aria-haspopup="dialog"
+           aria-controls="project-troubleshooting" onclick="document.getElementById('project-troubleshooting').showModal()">Troubleshooting</button>
   </div>
  </header>
+ <dialog id="project-troubleshooting" class="project-troubleshooting"
+         aria-labelledby="project-troubleshooting-heading">
+  <div class="project-troubleshooting-heading">
+   <h2 id="project-troubleshooting-heading">Troubleshooting</h2>
+   <form method="dialog"><button class="button" autofocus>Close</button></form>
+  </div>
+  <ul class="troubleshooting-cases">
+   <li class="troubleshooting-case">
+    <h3>반복 수집 시 공고 중복 방지</h3>
+    <dl>
+     <div><dt>Problem</dt><dd>같은 공고를 다시 수집할 때 중복 저장 가능</dd></div>
+     <div><dt>Solution</dt><dd>출처와 원본 ID로 기존 공고 조회 후 갱신 처리</dd></div>
+    </dl>
+   </li>
+   <li class="troubleshooting-case">
+    <h3>만료된 푸시 구독 정리</h3>
+    <dl>
+     <div><dt>Problem</dt><dd>만료되거나 등록 해제된 기기 토큰으로 푸시 전송 시 실패 반복</dd></div>
+     <div><dt>Solution</dt><dd>Firebase의 UNREGISTERED 응답을 받은 구독을 삭제해 이후 전송 대상에서 제외</dd></div>
+    </dl>
+   </li>
+  </ul>
+ </dialog>
  <div class="project-detail-layout">
   <section class="project-page-panel project-description" aria-labelledby="project-description-heading">
    <h2 id="project-description-heading">프로젝트 소개</h2>
@@ -106,16 +131,16 @@
        <h3>Dev &amp; Deployment</h3>
        <ul class="project-skills">
         <li data-skill-category="tooling">
+         <img src="skill-icons/firebase.svg?version=2" alt="" width="18" height="18">
+         <span>Firebase Cloud Messaging</span>
+        </li>
+        <li data-skill-category="tooling">
          <img src="skill-icons/git.svg?version=2" alt="" width="18" height="18">
          <span>Git</span>
         </li>
         <li data-skill-category="tooling">
          <img src="skill-icons/junit.svg?version=2" alt="" width="18" height="18">
          <span>JUnit 5</span>
-        </li>
-        <li data-skill-category="tooling">
-         <img src="skill-icons/firebase.svg?version=2" alt="" width="18" height="18">
-         <span>Firebase Cloud Messaging</span>
         </li>
        </ul>
       </section>
