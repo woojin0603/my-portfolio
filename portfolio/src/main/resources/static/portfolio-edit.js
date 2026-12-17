@@ -200,6 +200,46 @@ function field(data, key, label, type = "text") {
     return root;
 }
 
+function troubleshootingEditor(project) {
+    const cases = project.troubleshootingCases ??= [];
+    const section = element("section");
+    section.className = "editor-troubleshooting";
+    const heading = element("div");
+    heading.className = "editor-troubleshooting-heading";
+    const add = button("사례 추가");
+    heading.append(element("h3", "Troubleshooting"), add);
+    const list = element("div");
+    list.className = "editor-troubleshooting-list";
+
+    function append(entry) {
+        const card = element("div");
+        card.className = "editor-troubleshooting-card";
+        const title = field(entry, "title", "사례 제목");
+        const problem = field(entry, "problem", "문제", "textarea");
+        const solution = field(entry, "solution", "해결", "textarea");
+        problem.querySelector("textarea").required = true;
+        solution.querySelector("textarea").required = true;
+        const remove = button("사례 삭제");
+        remove.onclick = () => {
+            cases.splice(cases.indexOf(entry), 1);
+            card.remove();
+            add.focus();
+        };
+        card.append(title, problem, solution, remove);
+        list.append(card);
+        return title.querySelector("input");
+    }
+
+    cases.forEach(append);
+    add.onclick = () => {
+        const entry = {title: "", problem: "", solution: ""};
+        cases.push(entry);
+        append(entry).focus();
+    };
+    section.append(heading, list);
+    return section;
+}
+
 const fields = {
     projects: [["title","프로젝트명"],["description","설명","textarea"],
         ["repository","저장소(GitHub 링크)","repository-url"],["deploymentUrl","배포 URL","deployment-url"],
@@ -328,7 +368,9 @@ async function setupEditor() {
             };
             rowControls.set(row, {up, down});
             controls.append(up, down, remove);
-            article.append(grid, controls);
+            article.append(grid);
+            if (section === "projects") article.append(troubleshootingEditor(row));
+            article.append(controls);
             root.append(article);
         }
         content[section].forEach(append);

@@ -90,6 +90,10 @@ class PortfolioEditController {
         if (portfolio.projects().stream().anyMatch(p -> hasText(p.deploymentUrl()) && p.liveUrl() == null)) {
             return error(HttpStatus.BAD_REQUEST, "배포 주소는 https:// 또는 http://로 시작하는 웹 주소를 입력해 주세요.");
         }
+        if (portfolio.projects().stream().flatMap(project -> project.troubleshootingCases().stream())
+                .anyMatch(entry -> !entry.complete())) {
+            return error(HttpStatus.BAD_REQUEST, "트러블슈팅 사례의 제목, 문제, 해결을 모두 입력해 주세요.");
+        }
         store.save(portfolio);
         return ResponseEntity.noContent().build();
     }

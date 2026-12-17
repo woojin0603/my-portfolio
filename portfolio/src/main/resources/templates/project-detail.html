@@ -4,10 +4,10 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090c14">
  <title th:text="|${project.title()} · ${portfolio.name()} · Potpolio|">프로젝트 상세 · Potpolio</title>
  <meta name="application-name" content="Potpolio">
- <link rel="stylesheet" th:href="@{/portfolio.css(version=project-page-26)}">
+ <link rel="stylesheet" th:href="@{/portfolio.css(version=project-page-30)}">
 </head>
 <body>
-<main class="container project-page">
+<main class="container project-page" th:with="cases=${project.publishedTroubleshootingCases()}, hasTroubleshooting=${!cases.isEmpty()}">
  <nav class="project-page-nav" aria-label="프로젝트 이동">
   <a th:href="@{/#projects}"><span aria-hidden="true">←</span> 프로젝트 목록</a>
 
@@ -18,13 +18,32 @@
    <h1 th:text="${project.title()}"></h1>
 
   </div>
-  <div class="project-hero-actions" th:if="${project.githubUrl() != null or project.liveUrl() != null}">
+  <div class="project-hero-actions" th:if="${project.githubUrl() != null or project.liveUrl() != null or hasTroubleshooting}">
    <a class="button primary" th:if="${project.liveUrl() != null}" th:href="${project.liveUrl()}"
       target="_blank" rel="noopener noreferrer">배포 사이트 <span aria-hidden="true">↗</span></a>
    <a class="button" th:if="${project.githubUrl() != null}" th:href="${project.githubUrl()}"
       target="_blank" rel="noopener noreferrer">GitHub 저장소 <span aria-hidden="true">↗</span></a>
+   <button class="button" type="button" th:if="${hasTroubleshooting}" aria-haspopup="dialog"
+           aria-controls="project-troubleshooting" onclick="document.getElementById('project-troubleshooting').showModal()">Troubleshooting</button>
   </div>
  </header>
+ <dialog id="project-troubleshooting" class="project-troubleshooting"
+         th:if="${hasTroubleshooting}"
+         aria-labelledby="project-troubleshooting-heading">
+  <div class="project-troubleshooting-heading">
+   <h2 id="project-troubleshooting-heading">Troubleshooting</h2>
+   <form method="dialog"><button class="button" autofocus>Close</button></form>
+  </div>
+  <ul class="troubleshooting-cases">
+   <li class="troubleshooting-case" th:each="example : ${cases}">
+    <h3 th:text="${example.title()}"></h3>
+    <dl>
+     <div><dt>Problem</dt><dd th:text="${example.problem()}"></dd></div>
+     <div><dt>Solution</dt><dd th:text="${example.solution()}"></dd></div>
+    </dl>
+   </li>
+  </ul>
+ </dialog>
  <div class="project-detail-layout">
   <section class="project-page-panel project-description" th:if="${!#strings.isEmpty(project.description())}"
            aria-labelledby="project-description-heading">

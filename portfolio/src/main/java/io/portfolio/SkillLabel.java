@@ -23,10 +23,11 @@ public record SkillLabel(String name, String iconFile) {
                     "spring webflux", "spring batch", "spring cloud", "spring actuator", "spring boot actuator", "flask", "nestjs",
                     "laravel", "rails", ".net", ".net core", "asp.net core", "graphql", "grpc", "rest api",
                     "kafka", "apache kafka", "rabbitmq", "tomcat", "apache tomcat" -> Category.BACKEND;
-            case "react", "react.js", "vite", "next.js", "vue", "vue.js", "angular", "svelte", "html",
-                    "html5", "css", "css3", "tailwind css", "tailwind", "pwa", "thymeleaf", "leaflet", "leaflet.js", "progressive web app", "vite.js",
+            case "react", "react.js", "next.js", "vue", "vue.js", "angular", "svelte", "html",
+                    "html5", "css", "css3", "tailwind css", "tailwind", "pwa", "thymeleaf", "leaflet", "leaflet.js", "progressive web app",
                     "nextjs", "flutter", "android", "android webview", "react native", "redux", "bootstrap", "sass", "webpack",
                     "storybook", "nuxt", "angularjs", "webview" -> Category.FRONTEND;
+            case "vite", "vite.js" -> Category.TOOLING;
             case "mysql", "tidb", "tidb cloud", "h2", "mongodb", "mongo db", "mongo", "oracle",
                     "oracle database", "oracle db", "postgresql", "postgres", "sqlite", "redis",
                     "elasticsearch", "sql", "database", "데이터베이스", "h2 database", "sql server",
@@ -60,7 +61,9 @@ public record SkillLabel(String name, String iconFile) {
                 .map(String::strip)
                 .filter(name -> !name.isEmpty())
                 .map(name -> new SkillLabel(name, iconFor(name)))
-                .sorted(Comparator.comparing(SkillLabel::category))
+                .sorted(Comparator.comparing(SkillLabel::category)
+                        .thenComparing(SkillLabel::name, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(SkillLabel::name))
                 .toList();
     }
 

@@ -50,10 +50,35 @@ public record Portfolio(
     public record Career(String title, String organization, String period, String description) {}
 
     public record Project(String title, String description, String repository, @DefaultValue List<String> skills,
-                          String overviewFile, @DefaultValue("false") Boolean teamProject, String deploymentUrl) {
+                          String overviewFile, @DefaultValue("false") Boolean teamProject, String deploymentUrl,
+                          String troubleshootingProblem, String troubleshootingSolution,
+                          List<TroubleshootingCase> troubleshootingCases) {
         public Project {
             skills = skills == null ? List.of() : List.copyOf(skills);
             teamProject = Boolean.TRUE.equals(teamProject);
+            if (troubleshootingCases == null) {
+                troubleshootingCases = hasText(troubleshootingProblem) || hasText(troubleshootingSolution)
+                        ? List.of(new TroubleshootingCase("기존 사례", troubleshootingProblem, troubleshootingSolution))
+                        : List.of();
+            } else {
+                troubleshootingCases = troubleshootingCases.stream().filter(java.util.Objects::nonNull).toList();
+            }
+            troubleshootingProblem = null;
+            troubleshootingSolution = null;
+        }
+
+        public List<TroubleshootingCase> publishedTroubleshootingCases() {
+            return troubleshootingCases.stream().filter(TroubleshootingCase::complete).toList();
+        }
+
+        private static boolean hasText(String value) {
+            return value != null && !value.isBlank();
+        }
+
+        public record TroubleshootingCase(String title, String problem, String solution) {
+            public boolean complete() {
+                return hasText(title) && hasText(problem) && hasText(solution);
+            }
         }
 
         public List<SkillLabel> skillLabels() {

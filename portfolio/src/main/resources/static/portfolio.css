@@ -64,6 +64,73 @@
     font-size: clamp(.97rem, 2vw, 1.06rem);
     line-height: 1.85;
 }
+.project-troubleshooting {
+    position: fixed;
+    inset: 0;
+    width: min(calc(100% - 2rem), 36rem);
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .5);
+}
+.project-troubleshooting::backdrop { background: rgba(3, 6, 12, .78); }
+.project-troubleshooting-heading {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    padding: .85rem clamp(1rem, 4vw, 1.4rem);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+}
+.project-troubleshooting-heading h2 { margin: 0; font-size: clamp(1.05rem, 4vw, 1.3rem); }
+.troubleshooting-cases {
+    display: grid;
+    gap: .85rem;
+    margin: 0;
+    padding: 1rem clamp(1rem, 4vw, 1.4rem) 1.4rem;
+    list-style: none;
+}
+.troubleshooting-case {
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: .7rem;
+    background: var(--bg);
+    overflow-wrap: anywhere;
+}
+.troubleshooting-case h3 { margin: 0 0 .7rem; font-size: 1.05rem; line-height: 1.4; }
+.troubleshooting-case dl { display: grid; gap: .8rem; margin: 0; }
+.troubleshooting-case dl > div + div { padding-top: .75rem; border-top: 1px solid var(--line); }
+.troubleshooting-case dt { margin-bottom: .25rem; font-size: .85rem; font-weight: 700; }
+.troubleshooting-case dl > div:last-child dt { color: var(--blue); }
+.troubleshooting-case dd { margin: 0; color: #d3dceb; white-space: pre-line; line-height: 1.65; }
+
+.editor-troubleshooting { margin-block: 1rem; }
+.editor-troubleshooting-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.editor-troubleshooting-heading h3 { margin: 0; font-size: 1rem; }
+.editor-troubleshooting-list { display: grid; gap: .75rem; }
+.editor-troubleshooting-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin-top: .6rem;
+    padding: .8rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+}
+.editor-troubleshooting-card > :first-child { grid-column: 1 / -1; }
+.editor-troubleshooting-card > button { justify-self: start; }
+@media (max-width: 38rem) {
+    .editor-troubleshooting-card { grid-template-columns: minmax(0, 1fr); }
+}
 .project-stack-groups {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
